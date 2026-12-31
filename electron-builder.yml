@@ -1,7 +1,7 @@
 # 설치 파일 설정. 버전은 package.json의 version을 따른다(GitHub Actions에서 입력한 값으로 바뀐다).
 appId: kr.screenask.app
-productName: 화면 바로질문
-copyright: 화면 바로질문
+productName: '[필로소피 AI 교육] 캡처 도구'
+copyright: '[필로소피 AI 교육] 캡처 도구'
 directories:
   buildResources: build
   output: release
@@ -29,8 +29,8 @@ nsis:
   installerLanguages:
     - ko_KR
   language: '1042'
-  shortcutName: 화면 바로질문
-  uninstallDisplayName: 화면 바로질문
+  shortcutName: '[필로소피 AI 교육] 캡처 도구'
+  uninstallDisplayName: '[필로소피 AI 교육] 캡처 도구'
 
 mac:
   target:
@@ -43,7 +43,7 @@ mac:
   extendInfo:
     LSUIElement: true
 dmg:
-  title: 화면 바로질문 ${version}
+  title: '[필로소피 AI 교육] 캡처 도구 ${version}'
   artifactName: ScreenAsk-Mac-${version}.${ext}
 
 linux:

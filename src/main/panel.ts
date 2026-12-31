@@ -42,7 +42,7 @@ function create(): BrowserWindow {
     fullscreenable: false,
     skipTaskbar: true,
     acceptFirstMouse: true,
-    title: '화면 바로질문',
+    title: '[필로소피 AI 교육] 캡처 도구',
     ...platform.floatingWindowOptions,
   });
   platform.floatAboveApps(created, 'panel');

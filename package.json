@@ -1,12 +1,12 @@
 {
   "name": "screen-ask",
-  "productName": "화면 바로질문",
+  "productName": "[필로소피 AI 교육] 캡처 도구",
   "version": "0.1.0",
   "description": "화면을 찍어 바로 AI에게 물어보는 앱",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
-  "author": "화면 바로질문",
+  "author": "[필로소피 AI 교육] 캡처 도구",
   "engines": {
     "node": ">=22.12.0"
   },

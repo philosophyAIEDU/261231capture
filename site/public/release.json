@@ -1,0 +1,5 @@
+{
+  "version": "",
+  "windows": { "url": "", "size": "", "requires": "Windows 10 / 11", "signed": false },
+  "mac": { "url": "", "size": "", "requires": "macOS 13 이상 · Apple Silicon · Intel 겸용", "signed": false }
+}

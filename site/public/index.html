@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>[필로소피 AI 교육] 캡처 도구 — 화면을 찍어 바로 AI에게 물어보기</title>
+    <meta
+      name="description"
+      content="단축키로 화면을 찍고, 쓰던 ChatGPT·Claude·Gemini 대화창에 바로 붙여넣는 무료 프로그램입니다."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="download.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#download">다운로드로 바로 가기</a>
+    <header class="top">
+      <div class="wrap">
+        <span class="brand"><img src="favicon.svg" alt="" width="28" height="28" /> [필로소피 AI 교육] 캡처 도구</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div>
+          <h1>화면을 찍으면 바로 AI에게 물어볼 수 있어요</h1>
+          <p class="lead">
+            단축키를 누르고 궁금한 곳을 드래그한 뒤 Enter. 쓰던 ChatGPT·Claude·Gemini 대화창에
+            붙여넣기만 하면 돼요. 파일을 저장하고 첨부할 필요가 없어요.
+          </p>
+        </div>
+        <svg class="example" viewBox="0 0 560 330" role="img" aria-labelledby="example-title">
+          <title id="example-title">
+            화면에서 궁금한 곳을 노란 테두리로 고르면, AI 대화창에 그림이 붙고 "위쪽 [삽입] 메뉴를
+            누르세요"라는 답이 오는 모습
+          </title>
+          <rect x="8" y="20" width="320" height="230" rx="14" fill="#fff" stroke="#4b2a8c" stroke-width="3" />
+          <rect x="8" y="20" width="320" height="34" rx="14" fill="#4b2a8c" />
+          <rect x="8" y="40" width="320" height="14" fill="#4b2a8c" />
+          <circle cx="30" cy="37" r="5" fill="#f3effa" />
+          <circle cx="47" cy="37" r="5" fill="#f3effa" />
+          <g font-size="15" fill="#3a1f70">
+            <text x="28" y="82">파일</text>
+            <text x="78" y="82">홈</text>
+            <text x="116" y="82" font-weight="700">삽입</text>
+            <text x="166" y="82">디자인</text>
+          </g>
+          <rect x="28" y="100" width="280" height="12" rx="6" fill="#f3effa" />
+          <rect x="28" y="124" width="200" height="12" rx="6" fill="#f3effa" />
+          <rect x="28" y="152" width="120" height="76" rx="8" fill="#e6def5" />
+          <rect x="160" y="152" width="148" height="76" rx="8" fill="#f3effa" />
+          <rect x="18" y="62" width="200" height="82" rx="6" fill="none" stroke="#ffd23f" stroke-width="5" stroke-dasharray="12 7" />
+          <path d="M214 140 l0 26 l7 -7 l6 13 l6 -3 l-6 -12 l10 -1 z" fill="#1a1a1a" stroke="#fff" stroke-width="2" />
+          <path d="M342 136 h40" stroke="#4b2a8c" stroke-width="5" stroke-linecap="round" />
+          <path d="M378 124 l16 12 l-16 12 z" fill="#4b2a8c" />
+          <rect x="404" y="20" width="148" height="290" rx="18" fill="#f3effa" stroke="#4b2a8c" stroke-width="3" />
+          <rect x="432" y="44" width="106" height="66" rx="10" fill="#fff" stroke="#4b2a8c" stroke-width="2" />
+          <rect x="440" y="52" width="74" height="30" rx="4" fill="none" stroke="#ffd23f" stroke-width="3" />
+          <text x="447" y="73" font-size="12" fill="#3a1f70" font-weight="700">삽입</text>
+          <rect x="420" y="120" width="118" height="44" rx="10" fill="#4b2a8c" />
+          <text x="430" y="139" font-size="12" fill="#fff">다음에 뭘</text>
+          <text x="430" y="155" font-size="12" fill="#fff">누르면 되나요?</text>
+          <rect x="414" y="180" width="128" height="62" rx="10" fill="#fff" stroke="#4b2a8c" stroke-width="2" />
+          <text x="424" y="201" font-size="12" fill="#1a1a1a">위쪽 [삽입] 메뉴를</text>
+          <text x="424" y="219" font-size="12" fill="#1a1a1a">누르세요.</text>
+          <rect x="420" y="258" width="118" height="34" rx="17" fill="#ffd23f" />
+          <text x="479" y="280" font-size="13" text-anchor="middle" fill="#3a1f70" font-weight="700">Ctrl+V 붙여넣기</text>
+        </svg>
+      </section>
+
+      <section id="download" class="download wrap" aria-labelledby="download-title">
+        <h2 id="download-title">내려받기</h2>
+        <div id="mobile" class="mobile" hidden>
+          <p><strong>컴퓨터에서 열어 주세요.</strong> 이 프로그램은 Windows와 Mac 컴퓨터에서 써요.</p>
+          <button type="button" id="copy-address" class="button secondary">주소 복사</button>
+        </div>
+        <div class="cards">
+          <article class="card" data-download="windows">
+            <p class="badges">
+              <span class="mine" hidden>내 컴퓨터에 맞는 버전</span>
+              <span class="trial" hidden>시험용</span>
+            </p>
+            <p class="meta">준비 중이에요</p>
+            <a class="button primary" aria-disabled="true" data-label="Windows용 다운로드">
+              <span class="label">준비 중이에요</span>
+            </a>
+            <p class="for">Windows용</p>
+          </article>
+          <article class="card" data-download="mac">
+            <p class="badges">
+              <span class="mine" hidden>내 컴퓨터에 맞는 버전</span>
+              <span class="trial" hidden>시험용</span>
+            </p>
+            <p class="meta">준비 중이에요</p>
+            <a class="button primary" aria-disabled="true" data-label="Mac용 다운로드">
+              <span class="label">준비 중이에요</span>
+            </a>
+            <p class="for">Mac용</p>
+          </article>
+        </div>
+        <p class="note">
+          "시험용"은 운영체제의 개발자 인증을 받지 않은 버전이라 처음 열 때 경고가 나와요. 아래
+          설치 방법을 따라 열 수 있어요.
+        </p>
+      </section>
+
+      <section class="install wrap" aria-labelledby="install-title">
+        <h2 id="install-title">설치 방법</h2>
+        <div role="tablist" aria-label="운영체제" class="tabs">
+          <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" data-os="windows" aria-selected="true">Windows</button>
+          <button type="button" role="tab" id="tab-mac" aria-controls="panel-mac" data-os="mac" aria-selected="false" tabindex="-1">Mac</button>
+        </div>
+
+        <div role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0">
+          <h3>설치하기</h3>
+          <ol>
+            <li>[Windows용 다운로드]를 눌러 <code>ScreenAsk-Windows-버전.exe</code>를 받아요.</li>
+            <li>받은 파일을 열면 저절로 설치되고 프로그램이 켜져요.</li>
+            <li>화면 오른쪽 아래 작업 표시줄에 보라색 아이콘이 생겨요. 안 보이면 <kbd>^</kbd>를 눌러 보세요.</li>
+          </ol>
+          <h3>"Windows의 PC 보호" 창이 뜨면</h3>
+          <p>
+            시험용 버전은 Microsoft의 인증을 받지 않아 SmartScreen 경고가 나올 수 있어요. 이
+            사이트에서 받은 파일이 맞다면 [추가 정보]를 누른 뒤 [실행]을 누르세요.
+          </p>
+          <h3>단축키</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">영역 찍기</th><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td></tr>
+              <tr><th scope="row">전체 화면 찍기</th><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F11</kbd></td></tr>
+              <tr><th scope="row">다음 단계 (같은 곳 다시 찍기)</th><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F12</kbd></td></tr>
+            </tbody>
+          </table>
+          <p>찍은 뒤 Enter를 누르고, 열린 AI 대화창에서 <kbd>Ctrl</kbd>+<kbd>V</kbd>를 누르면 돼요.</p>
+          <h3>지우기</h3>
+          <ol>
+            <li>작업 표시줄의 아이콘을 오른쪽 클릭하고 [완전히 종료]를 눌러요.</li>
+            <li>시작 → 설정 → 앱 → 설치된 앱(Windows 10은 "앱 및 기능")에서 "[필로소피 AI 교육] 캡처 도구"를 찾아 [제거]를 눌러요.</li>
+          </ol>
+        </div>
+
+        <div role="tabpanel" id="panel-mac" aria-labelledby="tab-mac" tabindex="0" hidden>
+          <h3>설치하기</h3>
+          <ol>
+            <li>[Mac용 다운로드]를 눌러 <code>ScreenAsk-Mac-버전.dmg</code>를 받아요.</li>
+            <li>받은 파일을 열고, "[필로소피 AI 교육] 캡처 도구" 아이콘을 응용 프로그램(Applications) 폴더로 끌어다 놓아요.</li>
+            <li>응용 프로그램 폴더에서 "[필로소피 AI 교육] 캡처 도구"를 열어요. 화면 맨 위 메뉴 막대 오른쪽에 아이콘이 생겨요.</li>
+          </ol>
+          <h3>"열 수 없습니다" 경고가 뜨면 (시험용 버전)</h3>
+          <p>시험용 버전은 Apple의 인증을 받지 않아 처음 열 때 막혀요. Apple 공식 안내에 따라 이렇게 열어 주세요.</p>
+          <ol>
+            <li>앱을 한 번 열어 경고가 뜨게 한 뒤 [완료]를 눌러요.</li>
+            <li>Apple 메뉴 → 시스템 설정 → 개인정보 보호 및 보안으로 가요.</li>
+            <li>아래쪽 "보안" 부분에서 [그래도 열기]를 누르고, 다시 나오는 창에서 [열기]를 누른 뒤 Mac 암호를 입력해요.</li>
+          </ol>
+          <p>
+            자세한 내용:
+            <a href="https://support.apple.com/ko-kr/102445">Apple 지원 — 확인되지 않은 개발자의 Mac 앱 열기</a>
+          </p>
+          <h3>화면 기록 권한 켜기</h3>
+          <ol>
+            <li>처음 화면을 찍으면 "화면을 찍으려면 허락이 필요해요" 안내가 나와요. [설정 열기]를 눌러요.</li>
+            <li>시스템 설정의 "화면 및 시스템 오디오 녹음"(macOS 13·14는 "화면 기록")에서 "[필로소피 AI 교육] 캡처 도구" 스위치를 켜요.</li>
+            <li>앱으로 돌아와 [앱 다시 시작]을 눌러요.</li>
+          </ol>
+          <p>앱을 새 버전으로 바꾼 뒤 다시 찍히지 않으면, 목록에서 앱을 골라 [−]로 지우고 앱을 다시 시작해 스위치를 다시 켜 주세요.</p>
+          <h3>단축키</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">영역 찍기</th><td><kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td></tr>
+              <tr><th scope="row">전체 화면 찍기</th><td><kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd></td></tr>
+              <tr><th scope="row">다음 단계 (같은 곳 다시 찍기)</th><td><kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd></td></tr>
+            </tbody>
+          </table>
+          <p>찍은 뒤 Enter를 누르고, 열린 AI 대화창에서 <kbd>⌘</kbd>+<kbd>V</kbd>를 누르면 돼요.</p>
+          <h3>지우기</h3>
+          <ol>
+            <li>메뉴 막대의 아이콘을 누르고 [완전히 종료]를 눌러요.</li>
+            <li>응용 프로그램 폴더의 "[필로소피 AI 교육] 캡처 도구"를 휴지통으로 끌어다 놓아요.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="caution wrap" aria-labelledby="caution-title">
+        <h2 id="caution-title">보내기 전에 꼭 확인하세요</h2>
+        <ul>
+          <li>찍은 화면은 여러분이 고른 AI 서비스(ChatGPT·Claude·Gemini)로 보내져요. 이 프로그램이 따로 모으거나 저장하지는 않아요.</li>
+          <li>학생 이름·성적·비밀번호·계좌가 보이면 [가리기]로 검게 칠한 뒤 보내세요.</li>
+          <li>AI는 메뉴 위치나 이름을 틀리게 알려 줄 수 있어요. 누르기 전에 화면을 한 번 더 확인하세요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div class="wrap">
+        <p>[필로소피 AI 교육] 캡처 도구 · 방문자 추적 코드를 쓰지 않아요 · 글꼴: Pretendard (SIL Open Font License)</p>
+      </div>
+    </footer>
+  </body>
+</html>

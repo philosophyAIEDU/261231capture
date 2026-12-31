@@ -1,0 +1,56 @@
+# 다운로드 버튼 연결하기
+# 릴리스 초안을 공개하면 설치 파일 주소와 크기를 site/public/release.json에 적고 기본 브랜치에 커밋한다.
+# 그러면 GitHub에 연결된 Netlify가 사이트를 다시 배포해 버튼이 켜진다.
+name: 다운로드 버튼 연결하기
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: release.json 고치기
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+      RELEASE_ID: ${{ github.event.release.id }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: 릴리스 정보 받기
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" > "$RUNNER_TEMP/release.json"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern build-info.json --dir "$RUNNER_TEMP" \
+            || { echo "::error::릴리스에 build-info.json이 없어요. [설치 파일 만들기]로 만든 릴리스인지 확인해 주세요."; exit 1; }
+
+      - name: release.json 다시 쓰기
+        run: node scripts/update-release-json.ts "$RUNNER_TEMP/release.json" "$RUNNER_TEMP/build-info.json"
+
+      - name: 커밋하고 올리기
+        run: |
+          if git diff --quiet -- site/public/release.json; then
+            echo "바뀐 내용이 없어요."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/release.json
+          git commit -m "다운로드 버튼을 $TAG 버전으로 연결"
+          git push origin "HEAD:$DEFAULT_BRANCH"

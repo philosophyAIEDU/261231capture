@@ -1,4 +1,4 @@
-export const APP_NAME = '화면 바로질문';
+export const APP_NAME = '[필로소피 AI 교육] 캡처 도구';
 
 export const DEFAULT_QUESTION = '지금 화면에서 다음에 무엇을 해야 하나요?';
 export const NEXT_STEP_QUESTION = '여기까지 했어요. 다음은?';

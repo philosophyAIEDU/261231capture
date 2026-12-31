@@ -1,0 +1,19 @@
+# 다운로드 사이트만 배포한다. Electron 앱은 설치하거나 빌드하지 않는다.
+# publish는 base 폴더를 기준으로 한 경로다(site/public).
+[build]
+  base = "site"
+  publish = "public"
+  # 빌드 명령은 두지 않는다. site 폴더에는 package.json이 없어 설치할 것도 없다.
+
+[[headers]]
+  for = "/release.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
