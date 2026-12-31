@@ -15,6 +15,20 @@ electronLanguages:
   - en-US
   - en
 
+# 설치된 앱이 다른 프로그램을 실행하는 도구로 악용되지 않도록 쓰지 않는 기능을 끈다.
+# - runAsNode: ELECTRON_RUN_AS_NODE로 앱을 Node 실행기처럼 쓰는 것을 막는다
+# - enableNodeOptionsEnvironmentVariable: NODE_OPTIONS로 코드를 끼워 넣는 것을 막는다
+# - enableNodeCliInspectArguments: --inspect로 디버거를 붙여 앱을 조종하는 것을 막는다
+# - onlyLoadAppFromAsar: 앱 코드를 app.asar에서만 읽는다
+# file:// 권한(grantFileProtocolExtraPrivileges)과 asar 무결성 검사는 실제 Mac·Windows에서
+# 시험한 뒤에 켠다. 화면 파일을 file://로 읽고 있어 잘못 켜면 앱이 열리지 않는다.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+
 win:
   target:
     - target: nsis

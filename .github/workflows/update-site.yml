@@ -14,6 +14,7 @@ concurrency:
   group: update-site
   cancel-in-progress: false
 
+# 외부 액션은 태그가 몰래 바뀌어도 영향을 받지 않도록 커밋 번호(SHA)로 고정한다.
 jobs:
   update:
     name: release.json 고치기
@@ -26,11 +27,11 @@ jobs:
       RELEASE_ID: ${{ github.event.release.id }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
 

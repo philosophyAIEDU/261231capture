@@ -26,6 +26,14 @@
 찍은 화면은 파일로 저장하지 않고, 이 프로그램이 따로 모으지도 않습니다.
 [보내기]를 누르기 전에는 아무 데도 보내지 않으며, 보낸 뒤에는 고른 AI 서비스의 정책을 따릅니다.
 
+## 안전하게 받으려면
+
+- 다운로드 사이트나 이 저장소의 [Releases](../../releases)에서만 받으세요. 다른 곳에 올라온 파일은 바뀌었을 수 있습니다.
+- 시험용 버전은 운영체제 개발자 인증(서명)을 받지 않아, 받은 파일이 원본인지 운영체제가 확인해 주지 않습니다.
+  확인하고 싶다면 Releases 화면에서 각 파일 옆의 `sha256:` 값과 내 컴퓨터에서 계산한 값을 비교하세요.
+  - Windows (PowerShell): `Get-FileHash .\ScreenAsk-Windows-1.0.0.exe`
+  - Mac (터미널): `shasum -a 256 ScreenAsk-Mac-1.0.0.dmg`
+
 ## Windows
 
 **설치**: 다운로드 사이트에서 [Windows용 다운로드] → 받은 `ScreenAsk-Windows-버전.exe`를 엽니다.
@@ -91,6 +99,16 @@ npm start
 
 GitHub [Actions] → **설치 파일 만들기** → [Run workflow] → 버전 입력 → Releases 초안 확인 → [Publish release].
 자세한 순서는 [docs/배포안내.md](docs/배포안내.md) 6번을 보세요.
+
+### 보안 설정 요약
+
+- 화면(렌더러)은 sandbox·contextIsolation을 켜고 Node 기능 없이 돌며, 정해진 기능만 preload로 엽니다. 들어오는 값은 모두 검사합니다.
+- 설치 파일에는 Electron 퓨즈를 적용해 앱을 Node 실행기·디버거로 악용하지 못하게 했습니다(`electron-builder.yml`).
+- 외부로 여는 주소는 ChatGPT·Claude·Gemini 세 곳과 Mac 시스템 설정뿐입니다. 사용 통계나 추적 코드는 없습니다.
+- 맞춤법 사전 다운로드(Google 서버 접속)를 막았습니다.
+- GitHub Actions의 외부 액션은 커밋 번호(SHA)로 고정했습니다. 버전을 올릴 때는 새 SHA로 바꾸세요.
+- 설치 파일을 만드는 도구(electron-builder)의 하위 패키지에 알려진 취약점이 있지만, 빌드 컴퓨터에서만 쓰이고
+  앱에는 들어가지 않습니다. electron-builder 새 버전이 나오면 `npm install -D electron-builder@latest`로 올리세요.
 
 ### Mac·Windows 서명 정보 등록
 

@@ -22,6 +22,7 @@ concurrency:
   group: build-installers
   cancel-in-progress: false
 
+# 외부 액션은 태그가 몰래 바뀌어도 영향을 받지 않도록 커밋 번호(SHA)로 고정한다.
 jobs:
   check:
     name: 버전 확인과 초안 만들기
@@ -96,12 +97,12 @@ jobs:
     env:
       VERSION: ${{ needs.check.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # 빌드 중 실행되는 패키지 스크립트가 저장소 쓰기 권한을 쓰지 못하게 자격 증명을 남기지 않는다.
           persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm

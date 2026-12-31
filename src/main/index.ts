@@ -21,8 +21,10 @@ function start(): void {
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) =>
     callback(false),
   );
-  // 켜 두면 맞춤법 사전을 받으려고 사용자가 모르게 Google 서버에 접속한다.
+  // Windows에서는 맞춤법 사전을 받으려고 사용자가 모르게 Google 서버에 접속한다.
+  // 입력한 글자가 가지는 않지만, 쓰지 않는 기능이므로 언어를 비워 다운로드 자체를 막는다.
   session.defaultSession.setSpellCheckerEnabled(false);
+  if (platform.os !== 'mac') session.defaultSession.setSpellCheckerLanguages([]);
   registerIpc(relaunch);
   createTray();
   startShortcuts((action) => void startCapture(action));
