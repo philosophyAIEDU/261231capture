@@ -27,6 +27,9 @@ export function parseSettings(raw: unknown, os: Os): Settings {
       })
       .catch(defaults),
     aiSite: AiSiteSchema.catch('chatgpt'),
+    privacyNoticeSeen: z.boolean().catch(false),
   });
-  return schema.catch({ shortcuts: defaults, aiSite: 'chatgpt' }).parse(raw);
+  return schema
+    .catch({ shortcuts: defaults, aiSite: 'chatgpt', privacyNoticeSeen: false })
+    .parse(raw);
 }

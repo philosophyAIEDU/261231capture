@@ -9,12 +9,16 @@ export type Shortcuts = Record<ShortcutAction, string>;
 export interface Settings {
   shortcuts: Shortcuts;
   aiSite: AiSite;
+  /** 찍은 화면이 AI 서비스로 간다는 첫 실행 안내를 확인했는지 */
+  privacyNoticeSeen: boolean;
 }
 
 export interface CaptureView {
   id: number;
   png: Uint8Array;
   size: Size;
+  /** 가린 곳의 수. 그림이 바뀔 때마다 미리보기를 다시 그리는 데 쓴다. */
+  masks: number;
   /** 캡처와 함께 질문칸에 채울 말. 없으면 사용자가 쓰던 내용을 건드리지 않는다. */
   prefill: string | null;
 }
@@ -43,6 +47,9 @@ export interface PanelApi {
   capture(action: ShortcutAction): Promise<void>;
   reset(): Promise<void>;
   setAiSite(site: AiSite): Promise<void>;
+  addMask(rect: { x: number; y: number; width: number; height: number }): Promise<void>;
+  undoMask(): Promise<void>;
+  acceptPrivacyNotice(): Promise<void>;
   sendToSite(): Promise<void>;
   copyQuestion(text: string): Promise<void>;
   openScreenSettings(): Promise<void>;

@@ -3,10 +3,17 @@ import { z } from 'zod';
 import {
   AcceleratorSchema,
   AiSiteSchema,
+  FractionRectSchema,
   QuestionSchema,
   ShortcutActionSchema,
 } from '../shared/schemas';
-import { forgetCapture, showPermissionGuide, startCapture } from './captureFlow';
+import {
+  addMask,
+  forgetCapture,
+  showPermissionGuide,
+  startCapture,
+  undoMask,
+} from './captureFlow';
 import { copyText, sendToSite } from './handoff';
 import { panelState, panelWindow, updatePanel } from './panel';
 import { platform } from './platform';
@@ -38,6 +45,12 @@ export function registerIpc(relaunch: () => void): void {
   panel('reset', forgetCapture);
   panel('set-ai-site', (site) => {
     updateSettings({ aiSite: AiSiteSchema.parse(site) });
+    updatePanel({});
+  });
+  panel('add-mask', (rect) => addMask(FractionRectSchema.parse(rect)));
+  panel('undo-mask', undoMask);
+  panel('accept-privacy-notice', () => {
+    updateSettings({ privacyNoticeSeen: true });
     updatePanel({});
   });
   panel('send-to-site', async () => {

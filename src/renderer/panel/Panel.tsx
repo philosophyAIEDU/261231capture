@@ -121,6 +121,22 @@ export function Panel() {
       </div>
 
       <main className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
+        {!settings.privacyNoticeSeen && notice !== 'permission' && (
+          <section className="rounded-xl border-2 border-accent bg-accent/15 p-3 text-sm leading-relaxed">
+            <p className="font-bold">보내기 전에 꼭 읽어 주세요</p>
+            <p className="mt-1">
+              찍은 화면은 고른 AI 서비스(ChatGPT·Claude·Gemini)로 보내져요. 학생 이름·성적·비밀번호·계좌가
+              보이면 [가리기]로 검게 칠한 뒤 보내세요.
+            </p>
+            <Button
+              variant="primary"
+              className="mt-2"
+              onClick={() => void panel.acceptPrivacyNotice()}
+            >
+              알겠어요
+            </Button>
+          </section>
+        )}
         {notice === 'permission' ? (
           <PermissionGuide />
         ) : (
@@ -192,7 +208,7 @@ export function Panel() {
             </Button>
           </div>
           <p className="text-xs text-gray-600">
-            이름·성적·비밀번호가 보이면 그 부분을 빼고 다시 찍어 주세요.
+            이름·성적·비밀번호가 보이면 [가리기]로 칠하고 보내세요.
           </p>
         </footer>
       )}

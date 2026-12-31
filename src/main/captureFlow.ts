@@ -1,7 +1,14 @@
-import { type Display, screen } from 'electron';
+import { type Display, type NativeImage, nativeImage, screen } from 'electron';
 import { needsScreenPermission, noticeForCaptureFailure } from '../shared/captureRules';
 import { NEXT_STEP_QUESTION } from '../shared/config';
-import { FULL_SCREEN, fractionToPixels, isSameRect, type Rect } from '../shared/coords';
+import {
+  type FractionRect,
+  FULL_SCREEN,
+  fractionToPixels,
+  isSameRect,
+  type Rect,
+} from '../shared/coords';
+import { blackOut } from '../shared/mask';
 import type { ShortcutAction } from '../shared/types';
 import { askForScreenAccess, captureDisplays, hideOwnWindows } from './capture';
 import { panelWindow, showPanel, updatePanel } from './panel';
@@ -11,6 +18,40 @@ import { type Selection, selectRegion } from './selector';
 let busy = false;
 let captureCount = 0;
 let last: { selection: Selection; bounds: Rect } | null = null;
+// 가리기를 되돌릴 수 있도록 원본은 메모리에만 두고, 밖으로는 가린 그림만 내보낸다.
+let current: { image: NativeImage; masks: FractionRect[]; id: number; prefill: string | null } | null =
+  null;
+
+function publishCurrent(): void {
+  if (!current) return;
+  const { image, masks, id, prefill } = current;
+  const size = image.getSize();
+  let png: Uint8Array;
+  if (masks.length === 0) {
+    png = image.toPNG();
+  } else {
+    // toBitmap()은 복사본을 주므로 원본 그림은 그대로 남는다.
+    const bitmap = image.toBitmap();
+    for (const mask of masks) blackOut(bitmap, size, fractionToPixels(mask, size));
+    png = nativeImage.createFromBitmap(bitmap, { ...size, scaleFactor: 1 }).toPNG();
+  }
+  updatePanel({ capture: { id, png, size, masks: masks.length, prefill } });
+}
+
+export function addMask(rect: FractionRect): void {
+  if (!current) return;
+  current.masks.push(rect);
+  // 가린 뒤에 다시 그리는 것이므로 질문칸을 다시 채우지 않는다.
+  current.prefill = null;
+  publishCurrent();
+}
+
+export function undoMask(): void {
+  if (!current || current.masks.length === 0) return;
+  current.masks.pop();
+  current.prefill = null;
+  publishCurrent();
+}
 
 const cursorDisplay = (): Display => screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
 
@@ -30,6 +71,7 @@ export function showPermissionGuide(): void {
 
 export function forgetCapture(): void {
   last = null;
+  current = null;
   updatePanel({ capture: null, notice: null });
 }
 
@@ -59,15 +101,14 @@ export async function startCapture(action: ShortcutAction): Promise<void> {
       if (selection && image && display) {
         const cropped = image.crop(fractionToPixels(selection.rect, image.getSize()));
         last = { selection, bounds: display.bounds };
-        updatePanel({
-          notice: null,
-          capture: {
-            id: ++captureCount,
-            png: cropped.toPNG(),
-            size: cropped.getSize(),
-            prefill: action === 'next' ? NEXT_STEP_QUESTION : null,
-          },
-        });
+        current = {
+          image: cropped,
+          masks: [],
+          id: ++captureCount,
+          prefill: action === 'next' ? NEXT_STEP_QUESTION : null,
+        };
+        updatePanel({ notice: null });
+        publishCurrent();
         showPanel(display);
       }
     } finally {

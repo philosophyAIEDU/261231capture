@@ -1,0 +1,50 @@
+# 설치 파일 설정. 버전은 package.json의 version을 따른다(GitHub Actions에서 입력한 값으로 바뀐다).
+appId: kr.screenask.app
+productName: 화면 바로질문
+copyright: 화면 바로질문
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**
+  - resources/**
+  - package.json
+# 한국어 외의 언어 파일을 빼서 설치 파일을 줄인다.
+electronLanguages:
+  - ko
+  - en-US
+  - en
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+  # 한글 실행 파일 이름은 일부 보안 프로그램과 명령 창에서 깨질 수 있어 영문으로 둔다.
+  executableName: ScreenAsk
+  artifactName: ScreenAsk-Windows-${version}.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  runAfterFinish: true
+  installerLanguages:
+    - ko_KR
+  language: '1042'
+  shortcutName: 화면 바로질문
+  uninstallDisplayName: 화면 바로질문
+
+mac:
+  target:
+    - target: dmg
+      arch: universal
+  category: public.app-category.productivity
+  artifactName: ScreenAsk-Mac-${version}.${ext}
+  minimumSystemVersion: '13.0'
+  hardenedRuntime: true
+  extendInfo:
+    LSUIElement: true
+dmg:
+  title: 화면 바로질문 ${version}
+  artifactName: ScreenAsk-Mac-${version}.${ext}
+
+linux:
+  target: dir
