@@ -3,7 +3,9 @@
 [build]
   base = "site"
   publish = "public"
-  # 빌드 명령은 두지 않는다. site 폴더에는 package.json이 없어 설치할 것도 없다.
+  # 사이트는 빌드가 필요 없다. 명령을 비워 두면 Netlify 화면에 남은 명령(npm run build)이
+  # 대신 실행되어 Electron 앱을 빌드하려다 실패하므로, 아무 일도 하지 않는 명령으로 덮어쓴다.
+  command = "echo 'static site: no build step'"
 
 [[headers]]
   for = "/release.json"
