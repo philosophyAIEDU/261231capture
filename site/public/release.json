@@ -1,5 +1,15 @@
 {
-  "version": "",
-  "windows": { "url": "", "size": "", "requires": "Windows 10 / 11", "signed": false },
-  "mac": { "url": "", "size": "", "requires": "macOS 13 이상 · Apple Silicon · Intel 겸용", "signed": false }
+  "version": "1.0.0",
+  "windows": {
+    "url": "https://github.com/philosophyAIEDU/261231capture/releases/download/v1.0.0/ScreenAsk-Windows-1.0.0.exe",
+    "size": "108.5MB",
+    "requires": "Windows 10 / 11",
+    "signed": false
+  },
+  "mac": {
+    "url": "https://github.com/philosophyAIEDU/261231capture/releases/download/v1.0.0/ScreenAsk-Mac-1.0.0.dmg",
+    "size": "211.9MB",
+    "requires": "macOS 13 이상 · Apple Silicon · Intel 겸용",
+    "signed": false
+  }
 }
