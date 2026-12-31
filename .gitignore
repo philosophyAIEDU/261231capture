@@ -1,0 +1,19 @@
+node_modules/
+out/
+dist/
+release/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+# 비밀 정보와 개인 캡처는 절대 올리지 않는다
+.env
+.env.*
+*.p12
+*.pfx
+*.p8
+*.cer
+*.key
+*.pem
+captures/

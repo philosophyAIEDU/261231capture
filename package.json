@@ -1,0 +1,40 @@
+{
+  "name": "screen-ask",
+  "productName": "화면 바로질문",
+  "version": "0.1.0",
+  "description": "화면을 찍어 바로 AI에게 물어보는 앱",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "author": "화면 바로질문",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "predev": "install-electron",
+    "dev": "electron-vite dev",
+    "prestart": "install-electron",
+    "start": "electron-vite preview",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.3",
+    "electron-vite": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
